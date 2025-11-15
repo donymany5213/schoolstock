@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📈 투자 천재를 찾아라! - 학생용</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .student-name-display {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .name-input-modal {
+            display: flex;
+            background: rgba(0,0,0,0.9);
+        }
+
+        .name-input-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .name-input-content h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .name-input-content p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .game-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .info-box {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .info-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .info-value.positive {
+            color: #e74c3c;
+        }
+
+        .info-value.negative {
+            color: #3498db;
+        }
+
+        .news-section {
+            background: #fff3cd;
+            border: 3px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 120px;
+            position: relative;
+        }
+
+        .news-section.flash {
+            animation: newsFlash 0.5s;
+        }
+
+        @keyframes newsFlash {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); box-shadow: 0 0 20px rgba(255, 193, 7, 0.8); }
+        }
+
+        .news-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .news-content {
+            font-size: 1.15em;
+            color: #533f03;
+            line-height: 1.8;
+        }
+
+        .news-timer {
+            background: #f39c12;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-left: auto;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .stock-list {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            max-height: 700px;
+            overflow-y: auto;
+        }
+
+        .sector {
+            margin-bottom: 20px;
+        }
+
+        .sector-title {
+            background: #667eea;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sector-title.us-stock {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+
+        .stock-item {
+            background: white;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stock-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .stock-info {
+            flex: 1;
+        }
+
+        .stock-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .stock-price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stock-price-usd {
+            font-size: 0.9em;
+            color: #666;
+            margin-left: 10px;
+        }
+
+        .stock-change {
+            font-size: 0.9em;
+            margin-left: 10px;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        .stock-change.up {
+            background: #fee;
+            color: #e74c3c;
+        }
+
+        .stock-change.down {
+            background: #e3f2fd;
+            color: #3498db;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+
+        .btn-buy {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-buy:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+
+        .btn-sell {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-sell:hover {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+
+        .portfolio {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .portfolio-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+            text-align: center;
+        }
+
+        .portfolio-item {
+            background: white;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .portfolio-item:hover {
+            background: #e3f2fd;
+            transform: translateY(-2px);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.2em;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .btn-confirm {
+            background: #27ae60;
+            color: white;
+            padding: 12px 30px;
+        }
+
+        .btn-cancel {
+            background: #95a5a6;
+            color: white;
+            padding: 12px 30px;
+        }
+
+        .delisted {
+            opacity: 0.5;
+            background: #e0e0e0 !important;
+        }
+
+        .us-badge {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .credit {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            font-size: 0.75em;
+            color: #999;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📈 투자 천재를 찾아라! 💰</h1>
+            <p>국내 + 미국 주식으로 글로벌 투자 체험!</p>
+            <div class="student-name-display">👤 <span id="studentNameDisplay"></span></div>
+        </div>
+
+        <div class="game-info">
+            <div class="info-box">
+                <div class="info-label">⏰ 남은 시간</div>
+                <div class="info-value" id="timer">20:00</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">💵 보유 현금</div>
+                <div class="info-value" id="cash">10,000,000원</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">📊 주식 가치</div>
+                <div class="info-value" id="stockValue">0원</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">💎 총 자산</div>
+                <div class="info-value" id="totalAssets">10,000,000원</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">📈 수익률</div>
+                <div class="info-value" id="returnRate">0%</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">💱 환율</div>
+                <div class="info-value" id="exchangeRate">1,300원/$</div>
+            </div>
+        </div>
+
+        <div class="news-section" id="newsSection">
+            <div class="news-title">
+                <span id="newsIcon">📰</span> 
+                <span id="newsLabel">최신 뉴스</span>
+                <span class="news-timer" id="newsTimer" style="display: none;"></span>
+            </div>
+            <div class="news-content" id="newsContent">게임 시작 후 1분 동안 투자할 종목을 선택하세요! 1분 후부터 뉴스가 발생합니다.</div>
+        </div>
+
+        <div class="main-content">
+            <div class="stock-list" id="stockList"></div>
+            
+            <div class="portfolio">
+                <div class="portfolio-title">📂 내 보유 주식</div>
+                <div id="portfolioList">
+                    <p style="text-align: center; color: #999;">아직 보유한 주식이 없습니다</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 이름 입력 모달 -->
+    <div class="modal name-input-modal" id="nameInputModal">
+        <div class="modal-content name-input-content">
+            <h2>🎮 게임 시작!</h2>
+            <p>여러분의 이름을 입력해주세요.<br>선생님 화면에 실시간 순위가 표시됩니다!</p>
+            <input type="text" class="modal-input" id="studentNameInput" placeholder="이름을 입력하세요" maxlength="10">
+            <button class="btn btn-confirm" onclick="startGameWithName()" style="width: 100%;">게임 시작하기!</button>
+        </div>
+    </div>
+
+    <!-- 거래 모달 -->
+    <div class="modal" id="tradeModal">
+        <div class="modal-content">
+            <div class="modal-title" id="modalTitle"></div>
+            <div id="modalInfo" style="margin-bottom: 15px; color: #666;"></div>
+            <input type="number" class="modal-input" id="tradeAmount" placeholder="수량 입력" min="1">
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button class="btn btn-confirm" onclick="confirmTrade()">확인</button>
+                <button class="btn btn-cancel" onclick="closeModal()">취소</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 크레딧 -->
+    <div class="credit">Created by 가사문학초 윤준철</div>
+
+    <script>
+        const INITIAL_CASH = 10000000;
+        const GAME_DURATION = 20 * 60;
+        const NEWS_INTERVAL = 60;
+        const NEWS_DELAY = 30; // 뉴스 발생 후 30초 뒤 반영
+        const FIRST_NEWS_TIME = 60; // 게임 시작 1분 후 첫 뉴스
+        const TRANSACTION_FEE = 0.03;
+        const INITIAL_EXCHANGE_RATE = 1300;
+
+        let gameState = {
+            studentName: '',
+            cash: INITIAL_CASH,
+            portfolio: {},
+            timeRemaining: GAME_DURATION,
+            stocks: [],
+            currentTrade: null,
+            recentNews: [],
+            exchangeRate: INITIAL_EXCHANGE_RATE,
+            pendingNews: null, // 30초 후 적용될 뉴스
+            newsDelayTimer: null,
+            firstNewsShown: false,
+            gameStarted: false
+        };
+
+        let timers = {
+            game: null,
+            news: null
+        };
+
+        // 섹터별 기업
+        const sectors = {
+            '🍔 식품': ['오리온', '농심', 'CJ제일제당', '롯데제과', '빙그레'],
+            '💻 IT/전자': ['삼성전자', 'LG전자', 'SK하이닉스', '네이버', '카카오'],
+            '🚗 자동차': ['현대자동차', '기아', '현대모비스'],
+            '🏦 금융': ['KB금융', '신한지주', '하나금융지주'],
+            '💄 화장품': ['아모레퍼시픽', 'LG생활건강'],
+            '🎮 게임': ['넥슨', '엔씨소프트', '넷마블'],
+            '🏗️ 건설': ['삼성물산', '현대건설'],
+            '💊 제약': ['삼성바이오로직스', '셀트리온'],
+            '🎬 엔터': ['하이브', 'SM엔터', 'JYP엔터'],
+            '🛒 유통': ['신세계', '롯데쇼핑', '쿠팡'],
+            '🇺🇸 미국 주식': [
+                'NVIDIA (엔비디아)',
+                'Apple (애플)', 
+                'Microsoft (마이크로소프트)',
+                'Google (구글)',
+                'Tesla (테슬라)',
+                'Amazon (아마존)',
+                'Meta (메타)',
+                'Netflix (넷플릭스)',
+                'AMD',
+                'Intel (인텔)'
+            ]
+        };
+
+        // 뉴스 데이터 (기존 + 거시경제/정치 추가)
+        const sectorNews = [
+            {
+                sector: '전체',
+                news: [
+                    '미국 연방준비제도(Fed)가 금리를 0.5% 인상했습니다. 인플레이션 억제를 위한 긴축 정책으로 전 세계 증시가 동반 하락하고 있습니다.',
+                    '미국 대통령이 중국과의 무역 관세를 대폭 인하하기로 합의했습니다. 글로벌 교역 확대 기대감에 수출 기업들의 주가가 급등하고 있습니다.',
+                    '중동 지역에서 군사적 긴장이 고조되고 있습니다. 국제 유가가 급등하며 항공·물류 업종은 하락, 정유 업종은 상승하고 있습니다.',
+                    '일본 엔화 가치가 급락하며 1달러당 150엔을 돌파했습니다. 한국 수출 기업들의 가격 경쟁력이 약화되며 전자·자동차 업종이 하락하고 있습니다.',
+                    '유럽연합이 탄소 배출권 가격을 2배로 인상했습니다. 친환경 기술 기업들은 수혜를 입지만 철강·화학 등 전통 제조업은 부담이 커지고 있습니다.',
+                    '미국 실리콘밸리은행(SVB)이 파산했습니다. 금융권 불안이 확산되며 전 세계 은행주가 일제히 폭락하고 있습니다.',
+                    '한국 정부가 반도체 산업에 10조원 규모의 지원을 발표했습니다. 국가 전략 산업 육성 정책으로 반도체 관련주가 강세를 보이고 있습니다.',
+                    '북한이 미사일을 발사하며 한반도 긴장이 고조되었습니다. 안전자산 선호 현상으로 금값은 상승하고 주식시장은 전반적으로 약세입니다.',
+                    '중국이 제로 코로나 정책을 전격 해제했습니다. 경기 회복 기대감에 중국 의존도가 높은 화장품·관광 업종이 급등하고 있습니다.',
+                    '미국 의회가 인프라 투자 법안을 통과시켰습니다. 5000억 달러 규모의 인프라 투자로 건설·철강·시멘트 업종에 호재입니다.'
+                ],
+                impact: [-0.15, 0.18, -0.12, -0.10, -0.08, -0.20, 0.15, -0.12, 0.20, 0.12]
+            },
+            {
+                sector: 'IT/전자',
+                news: [
+                    'AI 반도체 수요가 폭발적으로 증가하고 있습니다. ChatGPT 등 생성형 AI 확산으로 고성능 GPU와 메모리 반도체 주문이 급증하고 있습니다.',
+                    '글로벌 반도체 가격이 30% 급락했습니다. PC·스마트폰 수요 감소와 재고 과잉으로 메모리 반도체 업황이 크게 악화되었습니다.',
+                    '퀀텀닷 디스플레이 기술이 상용화됩니다. 차세대 디스플레이 시장을 선점한 기업들의 경쟁력이 높아지고 있습니다.'
+                ],
+                impact: [0.25, -0.22, 0.18]
+            },
+            {
+                sector: '자동차',
+                news: [
+                    '유럽연합이 2030년부터 내연기관차 판매를 전면 금지합니다. 전기차 전환이 가속화되며 전기차 업체들의 주가가 급등하고 있습니다.',
+                    '미국이 자국산 전기차에만 보조금을 지급하기로 했습니다. 한국산 전기차는 혜택에서 제외되어 판매 감소가 우려됩니다.'
+                ],
+                impact: [0.20, -0.18]
+            },
+            {
+                sector: '🇺🇸 미국 주식',
+                news: [
+                    '엔비디아가 차세대 AI칩을 공개했습니다. 성능이 기존 대비 10배 향상되며 AI 업계를 선도하고 있습니다.',
+                    '애플이 신형 아이폰 사전예약에서 역대 최고 기록을 경신했습니다. 프리미엄 스마트폰 시장에서 독보적 위치를 공고히 하고 있습니다.',
+                    '테슬라 CEO가 논란이 되는 발언으로 주가가 급락했습니다. 경영 불확실성에 투자자들이 우려를 표하고 있습니다.',
+                    '구글이 반독점 소송에서 패소했습니다. 거액의 벌금과 사업 구조 개편이 예상되며 주가가 하락하고 있습니다.',
+                    '아마존의 분기 실적이 시장 예상을 크게 상회했습니다. 클라우드 사업 AWS의 성장세가 지속되며 호실적을 기록했습니다.'
+                ],
+                impact: [0.30, 0.20, -0.25, -0.18, 0.22]
+            }
+        ];
+
+        // 개별 종목 뉴스
+        const companyNews = [
+            { company: '삼성전자', news: '삼성전자가 3나노 반도체 양산에 세계 최초로 성공했습니다.', impact: 0.25 },
+            { company: 'NVIDIA (엔비디아)', news: '엔비디아가 AI 데이터센터 매출 200% 증가를 발표했습니다.', impact: 0.35 },
+            { company: 'Apple (애플)', news: '애플이 AR 글래스 출시를 발표하며 새로운 시장을 개척합니다.', impact: 0.28 },
+            { company: 'Tesla (테슬라)', news: '테슬라가 완전자율주행 기술 상용화를 앞당깁니다.', impact: 0.30 },
+            { company: 'Microsoft (마이크로소프트)', news: '마이크로소프트의 클라우드 부문이 역대 최고 실적을 기록했습니다.', impact: 0.25 }
+        ];
+
+        function initGame() {
+            let stockId = 0;
+            gameState.stocks = [];
+            gameState.recentNews = [];
+            
+            const marketMood = Math.random();
+            
+            for (let [sector, companies] of Object.entries(sectors)) {
+                for (let company of companies) {
+                    const isUSStock = sector.includes('🇺🇸');
+                    const priceVariation = 0.7 + (Math.random() * 0.6);
+                    
+                    let basePrice;
+                    if (isUSStock) {
+                        // 미국 주식: 100~500 달러
+                        basePrice = Math.floor((100 + Math.random() * 400) * priceVariation);
+                    } else {
+                        // 한국 주식
+                        basePrice = Math.floor((30000 + Math.random() * 220000) * priceVariation);
+                    }
+                    
+                    gameState.stocks.push({
+                        id: stockId++,
+                        name: company,
+                        sector: sector,
+                        price: basePrice,
+                        initialPrice: basePrice,
+                        change: 0,
+                        delisted: false,
+                        isUSStock: isUSStock
+                    });
+                }
+            }
+            
+            renderStocks();
+            startTimer();
+            scheduleFirstNews();
+        }
+
+        function scheduleFirstNews() {
+            // 60초 후 첫 뉴스 발생
+            setTimeout(() => {
+                gameState.firstNewsShown = true;
+                generateNews();
+                // 이후 60초마다 뉴스 발생
+                timers.news = setInterval(generateNews, NEWS_INTERVAL * 1000);
+            }, FIRST_NEWS_TIME * 1000);
+        }
+
+        function generateNews() {
+            const MAX_RECENT_NEWS = 7;
+            let attempts = 0;
+            let news, baseImpact, affectedSector, affectedCompany, newsKey;
+            
+            do {
+                attempts++;
+                const useCompanyNews = Math.random() < 0.3;
+                
+                if (useCompanyNews && companyNews.length > 0) {
+                    const newsItem = companyNews[Math.floor(Math.random() * companyNews.length)];
+                    news = newsItem.news;
+                    affectedCompany = newsItem.company;
+                    baseImpact = newsItem.impact;
+                    affectedSector = null;
+                    newsKey = `company_${affectedCompany}_${news.substring(0, 30)}`;
+                } else {
+                    const template = sectorNews[Math.floor(Math.random() * sectorNews.length)];
+                    const newsIndex = Math.floor(Math.random() * template.news.length);
+                    news = template.news[newsIndex];
+                    baseImpact = template.impact[newsIndex];
+                    affectedSector = template.sector;
+                    affectedCompany = null;
+                    newsKey = `sector_${affectedSector}_${news.substring(0, 30)}`;
+                }
+                
+                if (attempts >= 20) break;
+                
+            } while (gameState.recentNews.includes(newsKey));
+            
+            gameState.recentNews.push(newsKey);
+            if (gameState.recentNews.length > MAX_RECENT_NEWS) {
+                gameState.recentNews.shift();
+            }
+            
+            // 뉴스 표시
+            const newsSection = document.getElementById('newsSection');
+            newsSection.classList.add('flash');
+            setTimeout(() => newsSection.classList.remove('flash'), 500);
+            
+            document.getElementById('newsContent').textContent = news;
+            document.getElementById('newsLabel').textContent = '🚨 속보 발생!';
+            
+            // 30초 카운트다운 시작
+            startNewsCountdown(news, baseImpact, affectedSector, affectedCompany);
+        }
+
+        function startNewsCountdown(news, baseImpact, affectedSector, affectedCompany) {
+            let countdown = NEWS_DELAY;
+            const timerElement = document.getElementById('newsTimer');
+            timerElement.style.display = 'block';
+            timerElement.textContent = `시세 반영까지 ${countdown}초`;
+            
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                timerElement.textContent = `시세 반영까지 ${countdown}초`;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    timerElement.style.display = 'none';
+                    document.getElementById('newsLabel').textContent = '최신 뉴스';
+                    applyNewsEffect(baseImpact, affectedSector, affectedCompany);
+                }
+            }, 1000);
+        }
+
+        function applyNewsEffect(baseImpact, affectedSector, affectedCompany) {
+            // 환율 변동 (±3%)
+            const exchangeChange = (Math.random() * 0.06 - 0.03);
+            gameState.exchangeRate = Math.floor(gameState.exchangeRate * (1 + exchangeChange));
+            
+            for (let stock of gameState.stocks) {
+                if (stock.delisted) continue;
+                
+                let impact = 0;
+                
+                if (affectedCompany) {
+                    if (stock.name === affectedCompany) {
+                        impact = baseImpact + (Math.random() * 0.05 - 0.025);
+                    } else if (stock.sector === gameState.stocks.find(s => s.name === affectedCompany)?.sector) {
+                        impact = baseImpact * 0.3 + (Math.random() * 0.08 - 0.04);
+                    } else {
+                        impact = (Math.random() * 0.08 - 0.04);
+                    }
+                } else {
+                    if (affectedSector === '전체') {
+                        impact = baseImpact + (Math.random() * 0.05 - 0.025);
+                    } else if (stock.sector.includes(affectedSector) || 
+                               (affectedSector === '🇺🇸 미국 주식' && stock.isUSStock)) {
+                        impact = baseImpact + (Math.random() * 0.1 - 0.05);
+                    } else {
+                        impact = (Math.random() * 0.1 - 0.05);
+                    }
+                }
+                
+                impact = Math.max(-0.30, Math.min(0.30, impact));
+                stock.price = Math.max(stock.isUSStock ? 10 : 1000, Math.floor(stock.price * (1 + impact)));
+                stock.change = impact;
+            }
+            
+            renderStocks();
+            updateDisplay();
+        }
+
+        function renderStocks() {
+            const stockList = document.getElementById('stockList');
+            stockList.innerHTML = '';
+            
+            const groupedStocks = {};
+            for (let stock of gameState.stocks) {
+                if (!groupedStocks[stock.sector]) {
+                    groupedStocks[stock.sector] = [];
+                }
+                groupedStocks[stock.sector].push(stock);
+            }
+            
+            for (let [sector, stocks] of Object.entries(groupedStocks)) {
+                const sectorDiv = document.createElement('div');
+                sectorDiv.className = 'sector';
+                
+                const isUSStock = sector.includes('🇺🇸');
+                const sectorTitle = document.createElement('div');
+                sectorTitle.className = 'sector-title' + (isUSStock ? ' us-stock' : '');
+                sectorTitle.innerHTML = `<span>${sector}</span>`;
+                if (isUSStock) {
+                    sectorTitle.innerHTML += `<span style="font-size: 0.9em;">1$ = ${formatNumber(gameState.exchangeRate)}원</span>`;
+                }
+                
+                sectorDiv.appendChild(sectorTitle);
+                
+                for (let stock of stocks) {
+                    const stockDiv = document.createElement('div');
+                    stockDiv.className = 'stock-item' + (stock.delisted ? ' delisted' : '');
+                    
+                    const changeClass = stock.change >= 0 ? 'up' : 'down';
+                    const changeSymbol = stock.change >= 0 ? '▲' : '▼';
+                    
+                    let priceDisplay = '';
+                    if (stock.isUSStock) {
+                        const wonPrice = stock.price * gameState.exchangeRate;
+                        priceDisplay = `<span class="stock-price">$${formatNumber(stock.price)}<span class="stock-price-usd">(${formatNumber(wonPrice)}원)</span></span>`;
+                    } else {
+                        priceDisplay = `<span class="stock-price">${formatNumber(stock.price)}원</span>`;
+                    }
+                    
+                    stockDiv.innerHTML = `
+                        <div class="stock-info">
+                            <div class="stock-name">
+                                ${stock.name}
+                                ${stock.isUSStock ? '<span class="us-badge">미국</span>' : ''}
+                            </div>
+                            ${priceDisplay}
+                            <span class="stock-change ${changeClass}">${changeSymbol} ${(Math.abs(stock.change) * 100).toFixed(2)}%</span>
+                        </div>
+                        <div style="display: flex; gap: 5px;">
+                            <button class="btn btn-buy" onclick="openTrade(${stock.id}, 'buy')" ${stock.delisted ? 'disabled' : ''}>매수</button>
+                            <button class="btn btn-sell" onclick="openTrade(${stock.id}, 'sell')" ${!gameState.portfolio[stock.id] || stock.delisted ? 'disabled' : ''}>매도</button>
+                        </div>
+                    `;
+                    
+                    sectorDiv.appendChild(stockDiv);
+                }
+                
+                stockList.appendChild(sectorDiv);
+            }
+        }
+
+        function openTrade(stockId, type) {
+            const stock = gameState.stocks.find(s => s.id === stockId);
+            gameState.currentTrade = { stockId, type };
+            
+            const modal = document.getElementById('tradeModal');
+            const title = document.getElementById('modalTitle');
+            const info = document.getElementById('modalInfo');
+            
+            const actualPrice = stock.isUSStock ? stock.price * gameState.exchangeRate : stock.price;
+            
+            if (type === 'buy') {
+                const maxBuy = Math.floor(gameState.cash / actualPrice);
+                title.textContent = `${stock.name} 매수`;
+                info.innerHTML = `현재가: ${formatNumber(actualPrice)}원<br>최대 ${formatNumber(maxBuy)}주 구매 가능`;
+            } else {
+                const owned = gameState.portfolio[stockId].amount;
+                title.textContent = `${stock.name} 매도`;
+                info.innerHTML = `현재가: ${formatNumber(actualPrice)}원<br>보유: ${formatNumber(owned)}주`;
+            }
+            
+            document.getElementById('tradeAmount').value = '';
+            modal.style.display = 'flex';
+            document.getElementById('tradeAmount').focus();
+        }
+
+        function confirmTrade() {
+            const amount = parseInt(document.getElementById('tradeAmount').value);
+            if (!amount || amount <= 0) {
+                alert('올바른 수량을 입력하세요!');
+                return;
+            }
+            
+            const { stockId, type } = gameState.currentTrade;
+            const stock = gameState.stocks.find(s => s.id === stockId);
+            const actualPrice = stock.isUSStock ? stock.price * gameState.exchangeRate : stock.price;
+            
+            if (type === 'buy') {
+                const cost = Math.floor(actualPrice * amount * (1 + TRANSACTION_FEE));
+                if (cost > gameState.cash) {
+                    alert('현금이 부족합니다!');
+                    return;
+                }
+                
+                gameState.cash -= cost;
+                if (!gameState.portfolio[stockId]) {
+                    gameState.portfolio[stockId] = { amount: 0, avgPrice: 0 };
+                }
+                
+                const prevTotal = gameState.portfolio[stockId].amount * gameState.portfolio[stockId].avgPrice;
+                gameState.portfolio[stockId].amount += amount;
+                gameState.portfolio[stockId].avgPrice = (prevTotal + actualPrice * amount) / gameState.portfolio[stockId].amount;
+                
+            } else {
+                if (!gameState.portfolio[stockId] || gameState.portfolio[stockId].amount < amount) {
+                    alert('보유 수량이 부족합니다!');
+                    return;
+                }
+                
+                const revenue = Math.floor(actualPrice * amount * (1 - TRANSACTION_FEE));
+                gameState.cash += revenue;
+                gameState.portfolio[stockId].amount -= amount;
+                
+                if (gameState.portfolio[stockId].amount === 0) {
+                    delete gameState.portfolio[stockId];
+                }
+            }
+            
+            closeModal();
+            updateDisplay();
+            renderPortfolio();
+        }
+
+        function closeModal() {
+            document.getElementById('tradeModal').style.display = 'none';
+            gameState.currentTrade = null;
+        }
+
+        function calculateStockValue() {
+            let total = 0;
+            for (let [stockId, holding] of Object.entries(gameState.portfolio)) {
+                const stock = gameState.stocks.find(s => s.id === parseInt(stockId));
+                if (stock && !stock.delisted) {
+                    const actualPrice = stock.isUSStock ? stock.price * gameState.exchangeRate : stock.price;
+                    total += actualPrice * holding.amount;
+                }
+            }
+            return Math.floor(total);
+        }
+
+        function updateDisplay() {
+            document.getElementById('cash').textContent = formatNumber(gameState.cash) + '원';
+            document.getElementById('exchangeRate').textContent = formatNumber(gameState.exchangeRate) + '원/$';
+            
+            const stockValue = calculateStockValue();
+            document.getElementById('stockValue').textContent = formatNumber(stockValue) + '원';
+            
+            const totalAssets = gameState.cash + stockValue;
+            document.getElementById('totalAssets').textContent = formatNumber(totalAssets) + '원';
+            
+            const returnRate = ((totalAssets - INITIAL_CASH) / INITIAL_CASH * 100).toFixed(2);
+            const returnElement = document.getElementById('returnRate');
+            returnElement.textContent = returnRate + '%';
+            returnElement.className = 'info-value ' + (returnRate >= 0 ? 'positive' : 'negative');
+            
+            // Firebase 업데이트
+            updateFirebase();
+        }
+
+        function renderPortfolio() {
+            const list = document.getElementById('portfolioList');
+            
+            if (Object.keys(gameState.portfolio).length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #999;">아직 보유한 주식이 없습니다</p>';
+                return;
+            }
+            
+            list.innerHTML = '';
+            for (let [stockId, holding] of Object.entries(gameState.portfolio)) {
+                const stock = gameState.stocks.find(s => s.id === parseInt(stockId));
+                if (!stock) continue;
+                
+                const actualPrice = stock.isUSStock ? stock.price * gameState.exchangeRate : stock.price;
+                const profitLoss = ((actualPrice - holding.avgPrice) / holding.avgPrice * 100).toFixed(2);
+                const profitClass = profitLoss >= 0 ? 'positive' : 'negative';
+                
+                const div = document.createElement('div');
+                div.className = 'portfolio-item';
+                div.onclick = () => openTrade(parseInt(stockId), 'sell');
+                div.innerHTML = `
+                    <div style="font-weight: bold;">${stock.name}</div>
+                    <div style="font-size: 0.9em; color: #666;">
+                        ${formatNumber(holding.amount)}주 | 평균 ${formatNumber(Math.floor(holding.avgPrice))}원
+                    </div>
+                    <div style="font-size: 0.9em; color: #666;">
+                        현재가 ${formatNumber(Math.floor(actualPrice))}원 | 
+                        <span class="${profitClass}">${profitLoss}%</span>
+                    </div>
+                `;
+                list.appendChild(div);
+            }
+        }
+
+        function startTimer() {
+            timers.game = setInterval(() => {
+                gameState.timeRemaining--;
+                
+                const minutes = Math.floor(gameState.timeRemaining / 60);
+                const seconds = gameState.timeRemaining % 60;
+                document.getElementById('timer').textContent = 
+                    `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (gameState.timeRemaining <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function endGame() {
+            clearInterval(timers.game);
+            if (timers.news) clearInterval(timers.news);
+            
+            const totalAssets = gameState.cash + calculateStockValue();
+            const returnRate = ((totalAssets - INITIAL_CASH) / INITIAL_CASH * 100).toFixed(2);
+            
+            alert(`게임 종료!\n\n최종 자산: ${formatNumber(totalAssets)}원\n수익률: ${returnRate}%`);
+        }
+
+        function formatNumber(num) {
+            return num.toLocaleString('ko-KR');
+        }
+
+        // Firebase 초기화
+        async function initFirebase() {
+            try {
+                const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js');
+                const { getDatabase, ref, set } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js');
+
+               const firebaseConfig = {
+  apiKey: "AIzaSyA62r8chB7M-m2fJGUXtgAAvuO7fPOftWU",
+  authDomain: "stock-game-b77d1.firebaseapp.com",
+  databaseURL: "https://stock-game-b77d1-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "stock-game-b77d1",
+  storageBucket: "stock-game-b77d1.firebasestorage.app",
+  messagingSenderId: "54147942250",
+  appId: "1:54147942250:web:fffda6e803d3d0233a4713"
+};
+
+                const app = initializeApp(firebaseConfig);
+                window.firebaseDB = getDatabase(app);
+                window.firebaseRef = ref;
+                window.firebaseSet = set;
+                console.log('Firebase 연결 성공!');
+            } catch (error) {
+                console.log('Firebase 설정 필요:', error);
+            }
+        }
+
+        // Firebase로 데이터 전송
+        function updateFirebase() {
+            if (!window.firebaseDB || !gameState.studentName || !gameState.gameStarted) return;
+            
+            const totalAssets = gameState.cash + calculateStockValue();
+            const returnRate = ((totalAssets - INITIAL_CASH) / INITIAL_CASH * 100);
+            
+            const studentData = {
+                name: gameState.studentName,
+                cash: gameState.cash,
+                stockValue: calculateStockValue(),
+                totalAssets: totalAssets,
+                returnRate: parseFloat(returnRate.toFixed(2)),
+                lastUpdate: Date.now()
+            };
+            
+            try {
+                const studentRef = window.firebaseRef(window.firebaseDB, 'students/' + gameState.studentName.replace(/[.#$[\]]/g, '_'));
+                window.firebaseSet(studentRef, studentData);
+            } catch (error) {
+                console.log('Firebase 업데이트 오류:', error);
+            }
+        }
+
+        // 이름 입력 후 게임 시작
+        function startGameWithName() {
+            const nameInput = document.getElementById('studentNameInput');
+            const name = nameInput.value.trim();
+            
+            if (!name) {
+                alert('이름을 입력해주세요!');
+                return;
+            }
+            
+            gameState.studentName = name;
+            gameState.gameStarted = true;
+            document.getElementById('studentNameDisplay').textContent = name;
+            document.getElementById('nameInputModal').style.display = 'none';
+            
+            initGame();
+            updateFirebase(); // 초기 데이터 전송
+        }
+
+        // 페이지 로드 시
+        window.onload = function() {
+            document.getElementById('nameInputModal').style.display = 'flex';
+            document.getElementById('studentNameInput').focus();
+            
+            // Enter 키로 시작
+            document.getElementById('studentNameInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    startGameWithName();
+                }
+            });
+
+            // Firebase 초기화
+            initFirebase();
+        };
+    </script>
+</body>
+</html>
